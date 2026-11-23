@@ -242,8 +242,16 @@ class ProformaInvoice(Document):
 		return contact.name
 
 
+
 	def send_proforma_email(self):
-		"""Send Proforma Invoice Email"""
+		"""Send Proforma Invoice Email.
+
+		Sender order:
+		  1. Owner's email, only if it exists as an enabled outgoing Email Account
+		  2. sales@enertechups.com (if 1 is missing or fails)
+		"""
+
+		DEFAULT_SENDER = "sales@enertechups.com"
 
 		client_email = self.get_quotation_email()
 
@@ -253,15 +261,10 @@ class ProformaInvoice(Document):
 		# =====================================
 		# SALESPERSON
 		# =====================================
-		DEFAULT_SENDER = "sales@enertechups.com"
-
 		owner = frappe.get_doc("User", self.owner)
 
-		# Use the owner's email, otherwise fall back to the default sales mailbox
-		salesperson_email = owner.email or DEFAULT_SENDER
-
 		owner_name = owner.full_name or self.owner
-		owner_email = owner.email or DEFAULT_SENDER   # shown in the email signature
+		owner_email = owner.email or DEFAULT_SENDER   # shown in signature
 		owner_mobile = owner.mobile_no or ""
 
 		owner_designation = frappe.db.get_value(
@@ -269,6 +272,20 @@ class ProformaInvoice(Document):
 			{"user_id": self.owner},
 			"designation"
 		) or ""
+
+		# =====================================
+		# SENDER CANDIDATES (in order of preference)
+		# =====================================
+		senders = []
+
+		if owner.email and frappe.db.exists(
+			"Email Account",
+			{"email_id": owner.email, "enable_outgoing": 1}
+		):
+			senders.append(owner.email)
+
+		if DEFAULT_SENDER not in senders:
+			senders.append(DEFAULT_SENDER)
 
 		# =====================================
 		# SUBJECT
@@ -352,10 +369,10 @@ class ProformaInvoice(Document):
 		# PDF
 		# =====================================
 		pdf_data = frappe.get_print(
-				self.doctype,
-				self.name,
-				print_format="Proforma Invoice Print 2",
-				as_pdf=True
+			self.doctype,
+			self.name,
+			print_format="Proforma Invoice Print 2",
+			as_pdf=True
 		)
 
 		attachments = [{
@@ -397,25 +414,58 @@ class ProformaInvoice(Document):
 				)
 
 		# =====================================
-		# SEND EMAIL
+		# SEND EMAIL (try each sender until one works)
 		# =====================================
-		frappe.sendmail(
-			recipients=[client_email],
-			sender=salesperson_email,
-			cc=[
-				"sales@enertechups.com",
-				"marketing@enertechups.com"
-			],
-			subject=subject,
-			message=message,
-			attachments=attachments,
-			expose_recipients="header",
-			now=True,
-			send_priority=0
-		)
+		sent = False
 
+		for sender in senders:
+			try:
+				frappe.sendmail(
+					recipients=[client_email],
+					sender=sender,
+					cc=[
+						"sales@enertechups.com",
+						"marketing@enertechups.com"
+					],
+					subject=subject,
+					message=message,
+					attachments=attachments,
+					reference_doctype=self.doctype,
+					reference_name=self.name,
+					expose_recipients="header",
+					now=True,
+					send_priority=0
+				)
+				sent = True
+				break
 
+			except Exception:
+				frappe.log_error(
+					frappe.get_traceback(),
+					f"PI email failed with sender {sender} ({self.name})"
+				)
 
+				# Mark the failed queue entry as Error so the scheduler
+				# does not retry it later and send a duplicate email.
+				for q in frappe.get_all(
+					"Email Queue",
+					filters={
+						"reference_doctype": self.doctype,
+						"reference_name": self.name,
+						"sender": sender,
+						"status": ["in", ["Not Sent", "Sending"]]
+					},
+					pluck="name"
+				):
+					frappe.db.set_value("Email Queue", q, "status", "Error")
+
+		if not sent:
+			frappe.msgprint(
+				"Proforma Invoice submitted, but the email could not be sent. "
+				"Please check Email Account settings and the Error Log.",
+				indicator="orange",
+				alert=True
+			)
 
 	@frappe.whitelist()
 	def generate_series(self):
