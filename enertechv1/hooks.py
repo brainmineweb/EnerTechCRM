@@ -23,12 +23,18 @@ fixtures = [
                 "Expense Claim",
                 "Expense Claim Detail",
                 "Employee",
+                "Attendance",
                 "Warehouse",
                 "Customer Group",
                 "Material Request",
                 "Stock Entry",
                 "Quality Inspection",
                 "Delivery Note",
+            ]],
+             ["name", "in", [
+                "Attendance-custom_late_count",
+                "Attendance-custom_late_half_day",
+                "Employee-custom_late_grace_override_minutes",
             ]],
         ]
     },

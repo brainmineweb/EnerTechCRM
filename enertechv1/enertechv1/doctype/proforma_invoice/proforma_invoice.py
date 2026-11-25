@@ -50,11 +50,25 @@ class ProformaInvoice(Document):
 	def before_submit(self):
 		buyer = self.create_customer(self.buyer)
 		customer = self.create_customer(self.customer)
-		# Set the buyer as the customer for the invoice
 		self.buyer = buyer
 		self.set_customer_email(buyer)
-		self.send_proforma_email()
 
+		# Fail now, while the user is still on the form, not silently in the background
+		if not self.get_quotation_email():
+			frappe.throw("No client email found. Add an email on the Quotation, Lead or Opportunity before submitting.")
+
+	def on_submit(self):
+		frappe.enqueue(
+			"enertechv1.enertechv1.doctype.proforma_invoice.proforma_invoice.send_proforma_email_job",
+			queue="short",
+			timeout=300,
+			enqueue_after_commit=True,      # job starts only after the submit is committed
+			job_id=f"pi_email::{self.name}",
+			deduplicate=True,               # a double-click can't queue two emails
+			pi_name=self.name,
+		)
+		frappe.msgprint("Proforma Invoice submitted. The email is being sent in the background.",
+			indicator="green", alert=True)
 
 	def validate_rate(self):
 
@@ -1021,7 +1035,7 @@ def make_sales_order(source_name, target_doc=None):
 	# 10. Insert the Sales Order
 	# ---------------------------------------------------------
 	sales_order.insert(ignore_permissions=True)
-
+	mark_pipeline_converted(source.name)  
 	sales_order.add_comment(
 		"Info",
 		f"Auto-created from Proforma Invoice {source.name}"
@@ -1032,3 +1046,44 @@ def make_sales_order(source_name, target_doc=None):
 	)
 
 	return sales_order.name
+
+
+def _set_status(doctype, name, value):
+    """Set status only if the doctype has a Status field that allows this value."""
+    if not name:
+        return
+    field = frappe.get_meta(doctype).get_field("status")
+    if not field:
+        return
+    if value not in (field.options or "").split("\n"):
+        frappe.log_error(f"{value} is not a valid status for {doctype}", "Pipeline status")
+        return
+    frappe.db.set_value(doctype, name, "status", value, update_modified=False)
+
+
+def mark_pipeline_converted(pi_name):
+    """Proforma Invoice -> Quotation -> Opportunity -> Lead all marked converted."""
+    quotation = frappe.db.get_value("Proforma Invoice", pi_name, "quotation")
+    opportunity = lead = None
+
+    if quotation:
+        q = frappe.db.get_value(
+            "Quotation", quotation,
+            ["custom_opportunity_reference", "opportunity", "quotation_to", "party_name"],
+            as_dict=True,
+        )
+        opportunity = q.custom_opportunity_reference or q.opportunity
+        if q.quotation_to == "Lead":
+            lead = q.party_name
+
+    if opportunity and not lead:
+        opp = frappe.db.get_value(
+            "Opportunity", opportunity, ["opportunity_from", "party_name"], as_dict=True
+        )
+        if opp and opp.opportunity_from == "Lead":
+            lead = opp.party_name
+
+    _set_status("Proforma Invoice", pi_name, "Converted")
+    _set_status("Quotation", quotation, "Ordered")   # Quotation has no "Converted" (see below)
+    _set_status("Opportunity", opportunity, "Converted")
+    _set_status("Lead", lead, "Converted")
