@@ -529,7 +529,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Product",
-   "options": "BESS\nSolar Hybrid Inverter\nOff Grid Inverter\nNon Solar Inverter\nOn Grid Inverter\nOnline UPS\nIndustrial UPS\nIndustrial Inverter\nIndustrial Battery Charger\nStatic Frequency Converter\nServo Voltage Stabilizer"
+   "options": "BESS\nSolar Hybrid Inverter\nOff Grid Inverter\nNon Solar Inverter\nOn Grid Inverter\nOnline UPS\nIndustrial UPS\nIndustrial Inverter\nIndustrial Battery Charger\nStatic Frequency Converter\nServo Voltage Stabilizer\nBOS"
   },
   {
    "fieldname": "product_make",
@@ -583,7 +583,7 @@
    "fieldname": "gsm",
    "fieldtype": "Select",
    "label": "Remote Monitoring",
-   "options": "GSM\nWi-Fi"
+   "options": "GSM\nWi-Fi\nN/A"
   },
   {
    "fieldname": "section_break_lnwi",
@@ -920,7 +920,7 @@
    "link_fieldname": "custom_dish"
   }
  ],
- "modified": "2026-11-14 13:05:47.684374",
+ "modified": "2026-11-28 12:49:09.420447",
  "modified_by": "Administrator",
  "module": "EnerTechv1",
  "name": "Dish",

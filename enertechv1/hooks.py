@@ -229,7 +229,12 @@ doc_events = {
     },
     "Opportunity": {
         "validate": "enertechv1.enertechv1.api.opportunity.validate"
-    }
+    },
+    "Quotation": {
+        "on_submit": "enertechv1.enertechv1.api.opportunity.sync_from_quotation",
+        "on_update_after_submit": "enertechv1.enertechv1.api.opportunity.sync_from_quotation",
+        "on_cancel": "enertechv1.enertechv1.api.opportunity.sync_from_quotation",
+    },
 }
 # Scheduled Tasks
 # ---------------

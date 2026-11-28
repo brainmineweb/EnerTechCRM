@@ -183,10 +183,10 @@ function show_create_dish_dialog(frm, items) {
 				depends_on: 'eval:doc.select_item && doc.role=="Sub Product"',
 				description:
 					"Only top-level, non-cancelled Dishes can be picked as a parent. Dishes of this Sales Order are listed first.",
-				get_query: () => ({
-					query: "enertechv1.enertechv1.doctype.dish.dish.parent_dish_query",
-					filters: { sales_order: frm.doc.name },
-				}),
+				// get_query: () => ({
+				// 	query: "enertechv1.enertechv1.doctype.dish.dish.parent_dish_query",
+				// 	filters: { sales_order: frm.doc.name },
+				// }),
 			},
 		],
 		primary_action_label: "Create Dish",
