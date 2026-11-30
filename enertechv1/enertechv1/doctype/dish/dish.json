@@ -136,11 +136,14 @@
   "column_break_vude",
   "special_instruction",
   "section_break_wwkw",
-  "made_by",
   "sales_person",
-  "column_break_kxmn",
+  "made_by",
   "verified_by",
   "manager",
+  "column_break_kxmn",
+  "made_on",
+  "verified_on",
+  "authorized_on",
   "section_break_rsyx",
   "received_by_details",
   "replacement_tab",
@@ -802,7 +805,8 @@
    "fieldname": "parent_dish",
    "fieldtype": "Link",
    "label": "Parent Dish",
-   "options": "Dish"
+   "options": "Dish",
+   "read_only": 1
   },
   {
    "fieldname": "sales_order",
@@ -901,6 +905,21 @@
    "fieldname": "stores_progress_html",
    "fieldtype": "HTML",
    "label": "Stores Progress"
+  },
+  {
+   "fieldname": "made_on",
+   "fieldtype": "Datetime",
+   "label": "Made On"
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Datetime",
+   "label": "Verified On"
+  },
+  {
+   "fieldname": "authorized_on",
+   "fieldtype": "Datetime",
+   "label": "Authorized On"
   }
  ],
  "grid_page_length": 50,
@@ -920,7 +939,7 @@
    "link_fieldname": "custom_dish"
   }
  ],
- "modified": "2026-11-28 12:49:09.420447",
+ "modified": "2026-11-30 16:07:02.246550",
  "modified_by": "Administrator",
  "module": "EnerTechv1",
  "name": "Dish",
