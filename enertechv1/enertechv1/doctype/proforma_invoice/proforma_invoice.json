@@ -108,7 +108,6 @@
    "label": "Consignee GSTIN"
   },
   {
-   "fetch_from": "customer.customer_name",
    "fieldname": "customer_name",
    "fieldtype": "Data",
    "label": "Customer Name"

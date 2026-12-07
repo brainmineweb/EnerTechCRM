@@ -23,15 +23,14 @@ frappe.ui.form.on("Proforma Invoice", {
 		if (frm.doc.customer_same_as_consignee) {
 			frm.set_value("customer", frm.doc.buyer || "");
 			frm.set_value("customer_name", frm.doc.buyer_name || "");
-			frm.set_value("customer_phone_no", frm.doc.buyer_phone_no || "");
+			frm.set_value("customer_phone_no", frm.doc.buyers_phone_no || "");
 			frm.set_value("customer_email", frm.doc.buyers_email || "");
 			frm.set_value("consignee_gstin", frm.doc.buyer_gstin || "");
 			frm.set_value("consignee_address", frm.doc.address || "");
-			frm.set_value("customer_phone_no", frm.doc.buyers_phone_no || "");
 		} else {
-			frm.set_value("customer", "");
-			frm.set_value("consignee_gstin", "");
-			frm.set_value("consignee_address", "");
+			// clear everything the check filled so the user can enter fresh values
+			["customer", "customer_name", "customer_phone_no", "customer_email",
+				"consignee_gstin", "consignee_address"].forEach((f) => frm.set_value(f, ""));
 		}
 	}
 });

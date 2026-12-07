@@ -634,6 +634,15 @@ class ProformaInvoice(Document):
 		self.total_with_gst = flt(self.total_after_discount + self.total_gst, 2)
 
 
+def send_proforma_email_job(pi_name):
+	"""Background job enqueued from ProformaInvoice.on_submit."""
+	try:
+		frappe.get_doc("Proforma Invoice", pi_name).send_proforma_email()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), f"PI email job failed ({pi_name})")
+		raise
+
+
 @frappe.whitelist()
 def ping_test():
 	return "pong from proforma_invoice.py"

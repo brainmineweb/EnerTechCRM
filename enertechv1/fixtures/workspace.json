@@ -20848,55 +20848,12 @@
     "parenttype": "Workspace",
     "report_ref_doctype": null,
     "type": "Link"
-   },
-   {
-    "dependencies": null,
-    "description": null,
-    "hidden": 0,
-    "icon": null,
-    "is_query_report": 0,
-    "label": "Work From Home",
-    "link_count": 1,
-    "link_to": null,
-    "link_type": "DocType",
-    "onboard": 0,
-    "only_for": null,
-    "parent": "HR Dashboard 1",
-    "parentfield": "links",
-    "parenttype": "Workspace",
-    "report_ref_doctype": null,
-    "type": "Card Break"
-   },
-   {
-    "dependencies": null,
-    "description": null,
-    "hidden": 0,
-    "icon": null,
-    "is_query_report": 0,
-    "label": "WFH Ledger Entry",
-    "link_count": 0,
-    "link_to": "WFH Ledger Entry",
-    "link_type": "DocType",
-    "onboard": 0,
-    "only_for": null,
-    "parent": "HR Dashboard 1",
-    "parentfield": "links",
-    "parenttype": "Workspace",
-    "report_ref_doctype": null,
-    "type": "Link"
    }
   ],
-  "modified": "2026-09-02 17:20:32.927912",
+  "modified": "2026-12-03 10:29:05.763162",
   "module": "Enertech HRMS",
   "name": "HR Dashboard 1",
   "number_cards": [
-   {
-    "label": "WFH This Week",
-    "number_card_name": "WFH Today",
-    "parent": "HR Dashboard 1",
-    "parentfield": "number_cards",
-    "parenttype": "Workspace"
-   },
    {
     "label": "On Leaves This Week ",
     "number_card_name": "ON Leave",
