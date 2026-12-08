@@ -36,6 +36,16 @@ def _strip_amend_suffix(value):
 	return AMEND_SUFFIX_RE.sub("", value or "")
 
 
+# First number to use in a financial year (default 1 if not listed).
+FY_START_NUMBER = {"26-27": 2021}
+
+
+def get_financial_year_label(d):
+	"""Financial year runs 1 Apr - 31 Mar. 2026-12-08 -> '26-27'."""
+	start = d.year if d.month >= 4 else d.year - 1
+	return f"{start % 100:02d}-{(start + 1) % 100:02d}"
+
+
 def _existing_names_and_numbers(prefix):
 	"""Return every Dish name and dish_no starting with `prefix`,
 	INCLUDING cancelled ones — a cancelled Dish still exists in the
@@ -149,8 +159,9 @@ class Dish(Document):
 	@frappe.whitelist()
 	def generate_series(self):
 		"""
-		Parent Dish (no parent_dish): EUPL/YY/MM/### — highest existing
-		number + 1.
+		Parent Dish (no parent_dish): <FY>/<month>/<counter>, e.g.
+		26-27/12/2021. The counter runs through the financial year
+		(1 Apr - 31 Mar) and resets to 0001 on 1 Apr.
 
 		Child Dish (parent_dish set): <parent's base dish_no>-a / -b / -c ...
 		— next letter after the highest letter already used for that parent.
@@ -194,10 +205,22 @@ class Dish(Document):
 		# Parent Dish
 		# ---------------------------------------------------------
 		today = getdate(nowdate())
-		year = str(today.year)[2:]
-		month = f"{today.month:02d}"
-		prefix = f"EUPL/{year}/{month}/"
-		pattern = re.compile(r"^" + re.escape(prefix) + r"(\d+)")
+		fy = get_financial_year_label(today)
+		prefix = f"{fy}/"
+		pattern = re.compile(r"^" + re.escape(prefix) + r"\d{1,2}/(\d+)")
+
+		# Serialize numbering per financial year: lock a Series row until
+		# this transaction commits, so two simultaneous Dishes can't get
+		# the same number.
+		series_key = f"DISH-FY-{fy}"
+		if not frappe.db.sql("select name from `tabSeries` where name=%s", series_key):
+			try:
+				frappe.db.sql(
+					"insert into `tabSeries` (name, current) values (%s, 0)", series_key
+				)
+			except Exception:
+				pass  # created concurrently by another request
+		frappe.db.sql("select name from `tabSeries` where name=%s for update", series_key)
 
 		max_number = 0
 		for value in _existing_names_and_numbers(prefix):
@@ -205,7 +228,12 @@ class Dish(Document):
 			if m:
 				max_number = max(max_number, int(m.group(1)))
 
-		self.dish_no = f"{prefix}{max_number + 1:03d}"
+		next_number = max_number + 1
+		# Numbering for FY 26-27 starts at 2021 (earlier Dishes already exist
+		# under the old EUPL/YY/MM/### format).
+		next_number = max(next_number, FY_START_NUMBER.get(fy, 1))
+
+		self.dish_no = f"{prefix}{today.month}/{next_number:04d}"
 
 	def calculate_totals(self):
 		"""
