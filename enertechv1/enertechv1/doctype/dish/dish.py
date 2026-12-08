@@ -159,8 +159,8 @@ class Dish(Document):
 	@frappe.whitelist()
 	def generate_series(self):
 		"""
-		Parent Dish (no parent_dish): <FY>/<month>/<counter>, e.g.
-		26-27/12/2021. The counter runs through the financial year
+		Parent Dish (no parent_dish): EUPL/<FY>/<month>/<counter>, e.g.
+		EUPL/26-27/12/2021. The counter runs through the financial year
 		(1 Apr - 31 Mar) and resets to 0001 on 1 Apr.
 
 		Child Dish (parent_dish set): <parent's base dish_no>-a / -b / -c ...
@@ -206,8 +206,11 @@ class Dish(Document):
 		# ---------------------------------------------------------
 		today = getdate(nowdate())
 		fy = get_financial_year_label(today)
-		prefix = f"{fy}/"
-		pattern = re.compile(r"^" + re.escape(prefix) + r"\d{1,2}/(\d+)")
+		legacy_prefix = f"{fy}/"  # Dishes created before the EUPL/ prefix was added
+		prefix = f"EUPL/{fy}/"
+		pattern = re.compile(
+			r"^(?:EUPL/)?" + re.escape(legacy_prefix) + r"\d{1,2}/(\d+)"
+		)
 
 		# Serialize numbering per financial year: lock a Series row until
 		# this transaction commits, so two simultaneous Dishes can't get
@@ -223,7 +226,9 @@ class Dish(Document):
 		frappe.db.sql("select name from `tabSeries` where name=%s for update", series_key)
 
 		max_number = 0
-		for value in _existing_names_and_numbers(prefix):
+		# Count both old (26-27/...) and new (EUPL/26-27/...) numbers so the
+		# counter continues without reusing a number.
+		for value in _existing_names_and_numbers(prefix) + _existing_names_and_numbers(legacy_prefix):
 			m = pattern.match(value)
 			if m:
 				max_number = max(max_number, int(m.group(1)))
