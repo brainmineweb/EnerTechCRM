@@ -10816,7 +10816,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -10854,7 +10854,7 @@
   "javascript": null,
   "json": null,
   "letter_head": "Enertech Standard Letterhead",
-  "modified": "2026-03-10 16:47:20.671786",
+  "modified": "2026-12-12 16:23:51.241043",
   "module": "CRM",
   "name": "Sales Person Wise Quotation Amount (GST & Without GST)",
   "prepared_report": 0,
@@ -11006,7 +11006,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11044,7 +11044,7 @@
   "javascript": null,
   "json": null,
   "letter_head": "Enertech Standard Letterhead",
-  "modified": "2026-08-10 18:35:07.469607",
+  "modified": "2026-12-12 16:23:45.646142",
   "module": "CRM",
   "name": "Opportunity by sales person report",
   "prepared_report": 0,
@@ -11137,7 +11137,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11175,7 +11175,7 @@
   "javascript": null,
   "json": null,
   "letter_head": "Enertech Standard Letterhead",
-  "modified": "2026-05-29 17:58:55.026677",
+  "modified": "2026-12-12 16:23:21.754334",
   "module": "CRM",
   "name": "Opportunity Source Weekly Report",
   "prepared_report": 0,
@@ -11233,7 +11233,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11246,7 +11246,7 @@
   "javascript": null,
   "json": null,
   "letter_head": null,
-  "modified": "2026-08-10 10:00:59.834090",
+  "modified": "2026-12-12 16:24:17.890638",
   "module": "EnerTechv1",
   "name": "Hot Funnel Quotation Report",
   "prepared_report": 0,
@@ -11298,7 +11298,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11311,7 +11311,7 @@
   "javascript": null,
   "json": null,
   "letter_head": null,
-  "modified": "2026-08-10 10:57:39.286297",
+  "modified": "2026-12-12 16:24:29.538840",
   "module": "EnerTechv1",
   "name": "Warm Funnel Quotation Report",
   "prepared_report": 0,
@@ -11363,7 +11363,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11376,7 +11376,7 @@
   "javascript": null,
   "json": null,
   "letter_head": null,
-  "modified": "2026-08-10 10:58:42.913793",
+  "modified": "2026-12-12 16:24:35.645335",
   "module": "EnerTechv1",
   "name": "Total Quotation Report",
   "prepared_report": 0,
@@ -11428,7 +11428,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11441,7 +11441,7 @@
   "javascript": null,
   "json": null,
   "letter_head": "Enertech Standard Letterhead",
-  "modified": "2026-07-23 12:39:58.099169",
+  "modified": "2026-12-12 16:22:35.679009",
   "module": "Selling",
   "name": "Quotation Master",
   "prepared_report": 0,
@@ -11839,7 +11839,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11877,7 +11877,7 @@
   "javascript": null,
   "json": null,
   "letter_head": "Enertech Standard Letterhead",
-  "modified": "2026-08-10 18:33:47.447390",
+  "modified": "2026-12-12 16:23:33.948522",
   "module": "CRM",
   "name": "Opportunity by sales person month wise report",
   "prepared_report": 0,
@@ -11935,7 +11935,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -11973,7 +11973,7 @@
   "javascript": null,
   "json": null,
   "letter_head": "Enertech Standard Letterhead",
-  "modified": "2026-08-08 17:28:04.419230",
+  "modified": "2026-12-12 16:23:56.318125",
   "module": "CRM",
   "name": "Opportunity Product Family Weekly",
   "prepared_report": 0,
@@ -12031,7 +12031,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -12044,7 +12044,7 @@
   "javascript": null,
   "json": null,
   "letter_head": null,
-  "modified": "2026-08-18 10:47:31.794638",
+  "modified": "2026-12-12 16:23:07.229558",
   "module": "EnerTechv1",
   "name": "Quotation Master Report",
   "prepared_report": 0,
@@ -12137,7 +12137,7 @@
   "timeout": 0
  },
  {
-  "add_total_row": 0,
+  "add_total_row": 1,
   "add_translate_data": 0,
   "columns": [],
   "disable_prepared_report_automation": 0,
@@ -12150,7 +12150,7 @@
   "javascript": null,
   "json": "{}",
   "letter_head": null,
-  "modified": "2026-08-10 10:13:25.146727",
+  "modified": "2026-12-12 16:24:24.454716",
   "module": "EnerTechv1",
   "name": "Cold Funnel Quotation Report",
   "prepared_report": 0,
@@ -13355,6 +13355,59 @@
     "parentfield": "roles",
     "parenttype": "Report",
     "role": "Employee"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 1,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "Yes",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Enertech Standard Letterhead",
+  "modified": "2026-12-12 11:30:00",
+  "module": "EnerTechv1",
+  "name": "Opportunity by Latest Enquiry Status",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Opportunity",
+  "reference_report": null,
+  "report_name": "Opportunity by Latest Enquiry Status",
+  "report_script": null,
+  "report_type": "Script Report",
+  "roles": [
+   {
+    "parent": "Opportunity by Latest Enquiry Status",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Sales Manager"
+   },
+   {
+    "parent": "Opportunity by Latest Enquiry Status",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Sales User"
+   },
+   {
+    "parent": "Opportunity by Latest Enquiry Status",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Owner"
+   },
+   {
+    "parent": "Opportunity by Latest Enquiry Status",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Sales Person"
    }
   ],
   "snapshot_report": 0,
