@@ -913,20 +913,17 @@
   {
    "fieldname": "made_on",
    "fieldtype": "Datetime",
-   "label": "Made On",
-   "read_only": 1
+   "label": "Made On"
   },
   {
    "fieldname": "verified_on",
    "fieldtype": "Datetime",
-   "label": "Verified On",
-   "read_only": 1
+   "label": "Verified On"
   },
   {
    "fieldname": "authorized_on",
    "fieldtype": "Datetime",
-   "label": "Authorized On",
-   "read_only": 1
+   "label": "Authorized On"
   }
  ],
  "grid_page_length": 50,
@@ -946,7 +943,7 @@
    "link_fieldname": "custom_dish"
   }
  ],
- "modified": "2026-12-12 11:27:44.230719",
+ "modified": "2026-12-12 12:38:43.613559",
  "modified_by": "Administrator",
  "module": "EnerTechv1",
  "name": "Dish",
