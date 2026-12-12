@@ -171,6 +171,7 @@ doc_events = {
         "before_validate": [
             "enertechv1.enertechv1.api.lead.strip_email_spaces",
             "enertechv1.enertechv1.api.lead.validate_mobile_no",
+            "enertechv1.enertechv1.api.lead.validate_phone",
         ],
     },
     "Material Request": {

@@ -47,7 +47,17 @@ def strip_email_spaces(doc, method=None):
 
 
 def validate_mobile_no(doc, method=None):
-	"""Normalise and validate Lead.mobile_no.
+	_validate_number(doc, "mobile_no", _("Mobile No"), check_mobile_start=True)
+
+
+def validate_phone(doc, method=None):
+	"""Same rules as the Mobile No (format, 10 digits for India, unique), but
+	landline numbers are allowed, so the first digit is not restricted."""
+	_validate_number(doc, "phone", _("Phone"), check_mobile_start=False)
+
+
+def _validate_number(doc, fieldname, label, check_mobile_start):
+	"""Normalise and validate a Lead phone-type field (mobile_no / phone).
 
 	- Stored as "+<country code>-<number>", e.g. "+91-9876543210".
 	- Indian numbers (+91, or no code when the Lead's country is India/empty)
@@ -57,12 +67,12 @@ def validate_mobile_no(doc, method=None):
 	  matched too).
 	Only checked for new Leads or when the mobile number is changed, so old
 	Leads with legacy numbers can still be edited."""
-	raw = (doc.mobile_no or "").strip()
+	raw = (doc.get(fieldname) or "").strip()
 	if not raw:
 		return
 
 	if not doc.is_new():
-		old = frappe.db.get_value("Lead", doc.name, "mobile_no")
+		old = frappe.db.get_value("Lead", doc.name, fieldname)
 		if (old or "").strip() == raw:
 			return
 
@@ -80,14 +90,14 @@ def validate_mobile_no(doc, method=None):
 		else:
 			if not 8 <= len(digits) <= 15:
 				frappe.throw(
-					_("Mobile No <b>{0}</b> is not valid. Use the format +<country code>-<number>.").format(raw),
+					_("{0} <b>{1}</b> is not valid. Use the format +<country code>-<number>.").format(label, raw),
 					title=_("Invalid Mobile No"),
 				)
 			cc, number = None, digits
 	else:
 		if not is_india_country:
 			frappe.throw(
-				_("Please type the country code with the Mobile No for {0}, e.g. +971-501234567.").format(country),
+				_("Please type the country code with the {0} for {1}, e.g. +971-501234567.").format(label, country),
 				title=_("Country Code Required"),
 			)
 		cc, number = "91", digits
@@ -99,28 +109,28 @@ def validate_mobile_no(doc, method=None):
 	if cc == "91":
 		if len(number) != 10:
 			frappe.throw(
-				_("An Indian Mobile No must have exactly 10 digits. You entered {0} digits (<b>{1}</b>).").format(len(number), raw),
+				_("An Indian {0} number must have exactly 10 digits. You entered {1} digits (<b>{2}</b>).").format(label, len(number), raw),
 				title=_("Invalid Mobile No"),
 			)
-		if number[0] not in "6789":
+		if check_mobile_start and number[0] not in "6789":
 			frappe.throw(
-				_("An Indian Mobile No must start with 6, 7, 8 or 9 (<b>{0}</b>).").format(raw),
+				_("An Indian {0} must start with 6, 7, 8 or 9 (<b>{1}</b>).").format(label, raw),
 				title=_("Invalid Mobile No"),
 			)
-		doc.mobile_no = f"+91-{number}"
+		doc.set(fieldname, f"+91-{number}")
 		candidates = [number, "91" + number, "0" + number, "0091" + number, "910" + number]
 	else:
-		doc.mobile_no = f"+{number}"
+		doc.set(fieldname, f"+{number}")
 		candidates = [number]
 
 	existing = frappe.db.sql(
 		"""
 		select name, lead_name, lead_owner
 		from `tabLead`
-		where regexp_replace(ifnull(mobile_no, ''), '[^0-9]', '') in %(c)s
+		where regexp_replace(ifnull(`{field}`, ''), '[^0-9]', '') in %(c)s
 			and name != %(name)s
 		limit 1
-		""",
+		""".replace("{field}", fieldname),
 		{"c": tuple(candidates), "name": doc.name or ""},
 		as_dict=True,
 	)
@@ -128,8 +138,9 @@ def validate_mobile_no(doc, method=None):
 		lead = existing[0]
 		owner = f" (Lead Owner: {lead.lead_owner})" if lead.lead_owner else ""
 		frappe.throw(
-			_("A Lead with the Mobile No <b>{0}</b> already exists: {1}{2}.<br>Please open that Lead instead of creating a new one.").format(
-				doc.mobile_no,
+			_("A Lead with the {0} <b>{1}</b> already exists: {2}{3}.<br>Please open that Lead instead of creating a new one.").format(
+				label,
+				doc.get(fieldname),
 				frappe.bold(get_link_to_form("Lead", lead.name, lead.lead_name or lead.name)),
 				owner,
 			),
