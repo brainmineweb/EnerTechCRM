@@ -757,7 +757,7 @@ def make_proforma_invoice(source_name, target_doc=None):
 		proforma_invoice.append("items", {
 			"item": item.item_code,
 			"item_name": item.item_name,
-			"description": html_to_text_with_breaks(item.description or item.description or ""),
+			"description": item.description or "",  # keep the rich-text HTML (bullets, alignment)
 			"quantity": item.qty,
 			"warranty_years": item.custom_warrenty_years,
 			"uom": item.uom,
@@ -861,6 +861,7 @@ def make_sales_order(source_name, target_doc=None):
 		item = sales_order.append("items", {
 			"item_code": row.item,
 			"item_name": row.item_name,
+			"description": row.description,
 			"qty": row.quantity,
 			"uom": row.uom,
 			"rate": row.rate,

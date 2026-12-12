@@ -139,7 +139,7 @@
   "sales_person",
   "made_by",
   "verified_by",
-  "manager",
+  "authorized_by",
   "column_break_kxmn",
   "made_on",
   "verified_on",
@@ -692,7 +692,8 @@
    "fieldname": "made_by",
    "fieldtype": "Link",
    "label": "Made By",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_kxmn",
@@ -702,7 +703,15 @@
    "fieldname": "verified_by",
    "fieldtype": "Link",
    "label": "Verified By",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "authorized_by",
+   "fieldtype": "Link",
+   "label": "Authorized By",
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_rsyx",
@@ -765,13 +774,8 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Sales Person",
-   "options": "User"
-  },
-  {
-   "fieldname": "manager",
-   "fieldtype": "Link",
-   "label": "Authorized  by",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "type",
@@ -909,17 +913,20 @@
   {
    "fieldname": "made_on",
    "fieldtype": "Datetime",
-   "label": "Made On"
+   "label": "Made On",
+   "read_only": 1
   },
   {
    "fieldname": "verified_on",
    "fieldtype": "Datetime",
-   "label": "Verified On"
+   "label": "Verified On",
+   "read_only": 1
   },
   {
    "fieldname": "authorized_on",
    "fieldtype": "Datetime",
-   "label": "Authorized On"
+   "label": "Authorized On",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -939,7 +946,7 @@
    "link_fieldname": "custom_dish"
   }
  ],
- "modified": "2026-11-30 16:07:02.246550",
+ "modified": "2026-12-12 11:27:44.230719",
  "modified_by": "Administrator",
  "module": "EnerTechv1",
  "name": "Dish",

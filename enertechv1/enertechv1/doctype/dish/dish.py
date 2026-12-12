@@ -2,7 +2,7 @@ import re
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import getdate, nowdate, flt
+from frappe.utils import getdate, nowdate, flt, now_datetime
 from frappe.model.mapper import get_mapped_doc
 from enertechv1.enertechv1.api.stock import set_stock_fields
 
@@ -122,8 +122,32 @@ def derive_tax_category(so):
 class Dish(Document):
 
 	def validate(self):
+		self.set_approval_trail()
 		self.calculate_totals()
 		set_stock_fields(self)
+
+	def set_approval_trail(self):
+		"""Stamp who/when on each workflow step, from the user performing it:
+		Draft -> Pending Verification     : made_by / made_on / sales_person
+		Pending Verification -> Pending Authorization : verified_by / verified_on
+		Pending Authorization -> Approved : authorized_by / authorized_on"""
+		before = self.get_doc_before_save()
+		old_state = before.workflow_state if before else None
+		new_state = self.workflow_state
+		if old_state == new_state:
+			return
+
+		stamps = {
+			"Pending Verification": ("made_by", "made_on"),
+			"Pending Authorization": ("verified_by", "verified_on"),
+			"Approved": ("authorized_by", "authorized_on"),
+		}
+		if new_state in stamps:
+			by, on = stamps[new_state]
+			self.set(by, frappe.session.user)
+			self.set(on, now_datetime())
+			if new_state == "Pending Verification":
+				self.sales_person = frappe.session.user
 
 	def before_save(self):
 		self.calculate_totals()
@@ -850,7 +874,7 @@ def create_dish_from_sales_order_item(
 		"uom": so_row.uom,
 		"rate": so_row.rate,
 		"amount": so_row.amount,
-		"description": pi_row.description if pi_row else so_row.description,
+		"description": so_row.description or (pi_row.description if pi_row else None),
 		"hsn_code": pi_row.gst_hsn_code if pi_row else None,
 		"warrenty": pi_row.warranty_years if pi_row else None,
 		"cgst_rate": getattr(so_row, "cgst_rate", None),

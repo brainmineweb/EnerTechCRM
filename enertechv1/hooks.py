@@ -10,35 +10,6 @@ app_license = "mit"
 # Fixtures to export and include with the app
 fixtures = [
     {
-        "dt": "Custom Field",
-        "filters": [
-            ["dt", "in", [
-                "Lead",
-                "Quotation",
-                "Quotation Item",
-                "Opportunity",
-                "Sales Order",
-                "Sales Order Item",
-                "Item",
-                "Expense Claim",
-                "Expense Claim Detail",
-                "Employee",
-                "Attendance",
-                "Warehouse",
-                "Customer Group",
-                "Material Request",
-                "Stock Entry",
-                "Quality Inspection",
-                "Delivery Note",
-            ]],
-             ["name", "in", [
-                "Attendance-custom_late_count",
-                "Attendance-custom_late_half_day",
-                "Employee-custom_late_grace_override_minutes",
-            ]],
-        ]
-    },
-    {
         "dt": "Role",
         "filters": [["name", "in", ["Stores Person"]]],
     },
@@ -52,8 +23,6 @@ fixtures = [
     "Custom DocPerm",
     "Translation",
 ]
-
-
 # Apps
 # ------------------
 
@@ -198,6 +167,12 @@ permission_query_conditions = {
 # 	}
 # }
 doc_events = {
+    "Lead": {
+        "before_validate": [
+            "enertechv1.enertechv1.api.lead.strip_email_spaces",
+            "enertechv1.enertechv1.api.lead.validate_mobile_no",
+        ],
+    },
     "Material Request": {
         "on_submit": [
             "enertechv1.enertechv1.api.stores.on_linked_doc_change",

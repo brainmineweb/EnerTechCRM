@@ -1,7 +1,8 @@
 {
  "absolute_value": 0,
  "align_labels_right": 0,
- "creation": "2026-11-28 13:10:47.100402",
+ "creation": "2026-12-10 16:03:03.322550",
+ "css": "/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
  "custom_format": 0,
  "default_print_language": "en",
  "disabled": 0,
@@ -16,7 +17,7 @@
  "margin_left": 15.0,
  "margin_right": 15.0,
  "margin_top": 15.0,
- "modified": "2026-12-01 12:53:24.868757",
+ "modified": "2026-12-10 16:04:55.607543",
  "modified_by": "Administrator",
  "module": "EnerTechv1",
  "name": "Dish Print",

@@ -2,7 +2,7 @@
  {
   "absolute_value": 1,
   "align_labels_right": 1,
-  "css": " /*.print-format {*/\n /*   font-family: 'Open Sans', sans-serif;*/\n /*       margin-left:10mm;*/\n /*       margin-top:10mm;*/\n /*       margin-right:10mm;*/\n /*       margin-bottom:10mm; */\n /*}*/\n \n .print-format {\n     padding: 0 6px;\n }\n \n @media print {\n     .print-format {\n         padding: 0 6px !important;\n     }\n }",
+  "css": "/*.print-format {*/\n /*   font-family: 'Open Sans', sans-serif;*/\n /*       margin-left:10mm;*/\n /*       margin-top:10mm;*/\n /*       margin-right:10mm;*/\n /*       margin-bottom:10mm; */\n /*}*/\n \n .print-format {\n     padding: 0 6px;\n }\n \n @media print {\n     .print-format {\n         padding: 0 6px !important;\n     }\n }\n\n/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
   "custom_format": 0,
   "default_print_language": "en",
   "disabled": 0,
@@ -88,7 +88,7 @@
  {
   "absolute_value": 0,
   "align_labels_right": 0,
-  "css": null,
+  "css": "/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
   "custom_format": 0,
   "default_print_language": "en",
   "disabled": 0,
@@ -1722,7 +1722,7 @@
  {
   "absolute_value": 0,
   "align_labels_right": 0,
-  "css": null,
+  "css": "/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
   "custom_format": 1,
   "default_print_language": "en",
   "disabled": 0,
@@ -1765,7 +1765,7 @@
  {
   "absolute_value": 0,
   "align_labels_right": 0,
-  "css": null,
+  "css": "/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
   "custom_format": 1,
   "default_print_language": "en",
   "disabled": 0,
@@ -1937,7 +1937,7 @@
  {
   "absolute_value": 0,
   "align_labels_right": 0,
-  "css": null,
+  "css": "/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
   "custom_format": 0,
   "default_print_language": "en",
   "disabled": 0,
@@ -1980,7 +1980,7 @@
  {
   "absolute_value": 1,
   "align_labels_right": 1,
-  "css": " /*.print-format {*/\n /*   font-family: 'Open Sans', sans-serif;*/\n /*       margin-left:10mm;*/\n /*       margin-top:10mm;*/\n /*       margin-right:10mm;*/\n /*       margin-bottom:10mm; */\n /*}*/\n \n .print-format {\n     padding: 0 6px;\n }\n \n @media print {\n     .print-format {\n         padding: 0 6px !important;\n     }\n }",
+  "css": "/*.print-format {*/\n /*   font-family: 'Open Sans', sans-serif;*/\n /*       margin-left:10mm;*/\n /*       margin-top:10mm;*/\n /*       margin-right:10mm;*/\n /*       margin-bottom:10mm; */\n /*}*/\n \n .print-format {\n     padding: 0 6px;\n }\n \n @media print {\n     .print-format {\n         padding: 0 6px !important;\n     }\n }\n\n/* Rich-text item descriptions: show editor bullets as bullets and keep indents */\nli[data-list=\"bullet\"] { list-style-type: disc !important; }\nli[data-list=\"ordered\"] { list-style-type: decimal !important; }\nli[data-list] > .ql-ui { display: none !important; }\n.ql-indent-1 { margin-left: 3em; } .ql-indent-2 { margin-left: 6em; } .ql-indent-3 { margin-left: 9em; }\n.ql-align-center { text-align: center; } .ql-align-right { text-align: right; } .ql-align-justify { text-align: justify; }\n",
   "custom_format": 0,
   "default_print_language": "en",
   "disabled": 0,
