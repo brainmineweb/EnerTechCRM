@@ -150,13 +150,17 @@ class Dish(Document):
 			self.set(on, now_datetime())
 
 	def get_sales_order_owner(self):
-		"""User who created the Sales Order linked on this Dish."""
+		"""Sales person on the Sales Order linked to this Dish (custom_sales_person),
+		falling back to the user who created that Sales Order."""
 		if not self.sales_order:
 			return None
-		return frappe.db.get_value("Sales Order", self.sales_order, "owner")
+		sales_person, owner = frappe.db.get_value(
+			"Sales Order", self.sales_order, ["custom_sales_person", "owner"]
+		) or (None, None)
+		return sales_person or owner
 
 	def check_verifier(self):
-		"""Only the Sales Order creator (or a Sales Manager / System Manager) may verify."""
+		"""Only the Sales Order's sales person (or a Sales Manager / System Manager) may verify."""
 		owner = self.get_sales_order_owner()
 		user = frappe.session.user
 		if not owner or user in (owner, "Administrator"):
@@ -164,7 +168,7 @@ class Dish(Document):
 		if {"Sales Manager", "System Manager"} & set(frappe.get_roles(user)):
 			return
 		frappe.throw(
-			frappe._("Only {0}, who created Sales Order {1}, can verify this Dish.").format(
+			frappe._("Only {0}, the sales person on Sales Order {1}, can verify this Dish.").format(
 				owner, self.sales_order
 			)
 		)
