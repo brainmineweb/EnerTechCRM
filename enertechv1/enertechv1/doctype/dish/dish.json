@@ -136,7 +136,6 @@
   "column_break_vude",
   "special_instruction",
   "section_break_wwkw",
-  "sales_person",
   "made_by",
   "verified_by",
   "authorized_by",
@@ -150,7 +149,8 @@
   "is_replacement",
   "section_break_otfv",
   "replacement_of",
-  "replacement_reason"
+  "replacement_reason",
+  "sales_order_owner"
  ],
  "fields": [
   {
@@ -733,7 +733,7 @@
    "fieldtype": "Select",
    "hidden": 1,
    "label": "Scope of Supply",
-   "options": "Solar inverter\nIndustrial Inverter\nOnline Ups\u2028Battery Charger\u2028Static Frequency Converter\nServo Voltage Stabilizer\nBESS"
+   "options": "Solar inverter\nIndustrial Inverter\nOnline Ups Battery Charger Static Frequency Converter\nServo Voltage Stabilizer\nBESS"
   },
   {
    "fieldname": "column_break_ymph",
@@ -769,25 +769,16 @@
    "label": "Dispatch Pincode"
   },
   {
-   "fieldname": "sales_person",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Sales Person",
-   "options": "User",
-   "read_only": 1
-  },
-  {
    "fieldname": "type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Solar Battery\n\u2060Lithium Battery\n\u2060SMF\n\u2060Lithium\n\u2060NiCad\n\u2060Other"
+   "options": "Solar Battery\n⁠Lithium Battery\n⁠SMF\n⁠Lithium\n⁠NiCad\n⁠Other"
   },
   {
    "fieldname": "which_transporter",
    "fieldtype": "Select",
    "label": "Which Transporter",
-   "options": "TCI\n\u2060Safe Express\n\u2060Gati\n\u2060Delivery\n\u2060VRL\n\u2060Other"
+   "options": "TCI\n⁠Safe Express\n⁠Gati\n⁠Delivery\n⁠VRL\n⁠Other"
   },
   {
    "fieldname": "column_break_dsuh",
@@ -924,6 +915,16 @@
    "fieldname": "authorized_on",
    "fieldtype": "Datetime",
    "label": "Authorized On"
+  },
+  {
+   "fieldname": "sales_order_owner",
+   "fieldtype": "Link",
+   "label": "Sales Order Owner",
+   "options": "User",
+   "fetch_from": "sales_order.owner",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,

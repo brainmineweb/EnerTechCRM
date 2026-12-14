@@ -128,7 +128,7 @@ class Dish(Document):
 
 	def set_approval_trail(self):
 		"""Stamp who/when on each workflow step, from the user performing it:
-		Draft -> Pending Verification     : made_by / made_on / sales_person
+		(made_by / made_on are stamped in before_insert)
 		Pending Verification -> Pending Authorization : verified_by / verified_on
 		Pending Authorization -> Approved : authorized_by / authorized_on"""
 		before = self.get_doc_before_save()
@@ -138,7 +138,6 @@ class Dish(Document):
 			return
 
 		stamps = {
-			"Pending Verification": ("made_by", "made_on"),
 			"Pending Authorization": ("verified_by", "verified_on"),
 			"Approved": ("authorized_by", "authorized_on"),
 		}
@@ -146,13 +145,57 @@ class Dish(Document):
 			by, on = stamps[new_state]
 			self.set(by, frappe.session.user)
 			self.set(on, now_datetime())
-			if new_state == "Pending Verification":
-				self.sales_person = frappe.session.user
 
 	def before_save(self):
 		self.calculate_totals()
 
+	def on_update(self):
+		if not self.has_value_changed("workflow_state"):
+			return
+		if self.workflow_state == "Pending Verification" and self.sales_order_owner:
+			self._notify([self.sales_order_owner], "Dish {0} needs your verification")
+		elif self.workflow_state == "Pending Authorization":
+			users = frappe.get_all(
+				"Has Role",
+				filters={"role": "Sales Manager", "parenttype": "User"},
+				pluck="parent",
+			)
+			self._notify(users, "Dish {0} needs your approval")
+
+	def _get_sender(self):
+		"""Send from the acting user's own mailbox if they have an outgoing
+		Email Account; otherwise None, so Frappe uses the default outgoing account."""
+		user_email = frappe.db.get_value("User", frappe.session.user, "email")
+		if user_email and frappe.db.exists(
+			"Email Account", {"email_id": user_email, "enable_outgoing": 1}
+		):
+			return user_email
+		return None
+
+	def _notify(self, users, subject):
+		emails = []
+		for u in set(users):
+			enabled, email = frappe.db.get_value("User", u, ["enabled", "email"]) or (0, None)
+			if enabled and email:
+				emails.append(email)
+		if not emails:
+			return
+		frappe.sendmail(
+			sender=self._get_sender(),
+			recipients=emails,
+			subject=frappe._(subject).format(self.name),
+			message=(
+				f"{frappe.utils.get_link_to_form('Dish', self.name)}<br>"
+				f"Customer: {self.customer_name or ''}<br>Made by: {self.made_by or ''}"
+			),
+			reference_doctype="Dish",
+			reference_name=self.name,
+		)
+
 	def before_insert(self):
+		self.made_by = frappe.session.user
+		self.made_on = now_datetime()
+
 		# -------------------------------------------------------------
 		# Amended Dish (e.g. EUPL/26/09/007 cancelled -> EUPL/26/09/007-1)
 		# Keep the ORIGINAL number instead of generating a new one.
