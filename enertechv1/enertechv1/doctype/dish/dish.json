@@ -149,8 +149,7 @@
   "is_replacement",
   "section_break_otfv",
   "replacement_of",
-  "replacement_reason",
-  "sales_order_owner"
+  "replacement_reason"
  ],
  "fields": [
   {
@@ -915,16 +914,6 @@
    "fieldname": "authorized_on",
    "fieldtype": "Datetime",
    "label": "Authorized On"
-  },
-  {
-   "fieldname": "sales_order_owner",
-   "fieldtype": "Link",
-   "label": "Sales Order Owner",
-   "options": "User",
-   "fetch_from": "sales_order.owner",
-   "hidden": 1,
-   "read_only": 1,
-   "no_copy": 1
   }
  ],
  "grid_page_length": 50,

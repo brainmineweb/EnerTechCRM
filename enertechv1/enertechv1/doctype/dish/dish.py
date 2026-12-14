@@ -137,6 +137,9 @@ class Dish(Document):
 		if old_state == new_state:
 			return
 
+		if old_state == "Pending Verification" and new_state == "Pending Authorization":
+			self.check_verifier()
+
 		stamps = {
 			"Pending Authorization": ("verified_by", "verified_on"),
 			"Approved": ("authorized_by", "authorized_on"),
@@ -146,14 +149,36 @@ class Dish(Document):
 			self.set(by, frappe.session.user)
 			self.set(on, now_datetime())
 
+	def get_sales_order_owner(self):
+		"""User who created the Sales Order linked on this Dish."""
+		if not self.sales_order:
+			return None
+		return frappe.db.get_value("Sales Order", self.sales_order, "owner")
+
+	def check_verifier(self):
+		"""Only the Sales Order creator (or a Sales Manager / System Manager) may verify."""
+		owner = self.get_sales_order_owner()
+		user = frappe.session.user
+		if not owner or user in (owner, "Administrator"):
+			return
+		if {"Sales Manager", "System Manager"} & set(frappe.get_roles(user)):
+			return
+		frappe.throw(
+			frappe._("Only {0}, who created Sales Order {1}, can verify this Dish.").format(
+				owner, self.sales_order
+			)
+		)
+
 	def before_save(self):
 		self.calculate_totals()
 
 	def on_update(self):
 		if not self.has_value_changed("workflow_state"):
 			return
-		if self.workflow_state == "Pending Verification" and self.sales_order_owner:
-			self._notify([self.sales_order_owner], "Dish {0} needs your verification")
+		if self.workflow_state == "Pending Verification":
+			owner = self.get_sales_order_owner()
+			if owner:
+				self._notify([owner], "Dish {0} needs your verification")
 		elif self.workflow_state == "Pending Authorization":
 			users = frappe.get_all(
 				"Has Role",
@@ -163,8 +188,8 @@ class Dish(Document):
 			self._notify(users, "Dish {0} needs your approval")
 
 	def _get_sender(self):
-		"""Send from the acting user's own mailbox if they have an outgoing
-		Email Account; otherwise None, so Frappe uses the default outgoing account."""
+		"""The acting user's own outgoing mailbox if they have one; otherwise None,
+		so Frappe uses the default outgoing account."""
 		user_email = frappe.db.get_value("User", frappe.session.user, "email")
 		if user_email and frappe.db.exists(
 			"Email Account", {"email_id": user_email, "enable_outgoing": 1}
