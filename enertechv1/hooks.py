@@ -9,7 +9,29 @@ app_license = "mit"
 
 # Fixtures to export and include with the app
 fixtures = [
-    "Custom Field",
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["dt", "in", [
+                "Lead",
+                "Quotation",
+                "Quotation Item",
+                "Opportunity",
+                "Sales Order",
+                "Sales Order Item",
+                "Item",
+                "Expense Claim",
+                "Expense Claim Detail",
+                "Employee",
+                "Warehouse",
+                "Customer Group",
+                "Material Request",
+                "Stock Entry",
+                "Quality Inspection",
+                "Delivery Note",
+            ]],
+        ]
+    },
     "Property Setter",
     "Client Script",
     "Server Script",
@@ -22,12 +44,6 @@ fixtures = [
     {
         "dt": "Workflow",
         "filters": [["document_type", "in", ["Dish", "Leave Application"]]],
-    },
-    {
-        # all custom fields we added are named custom_* (Frappe's own prefix);
-        # this skips GST India / other apps' fields
-        "dt": "Custom Field",
-        "filters": [["fieldname", "like", "custom\\_%"]],
     },
     "Workflow State",
     "Workflow Action Master",
