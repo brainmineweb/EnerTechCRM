@@ -16,20 +16,6 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2025-07-11 18:19:47.798765",
-  "name": "Reject",
-  "workflow_action_name": "Reject"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2025-07-11 18:19:47.797373",
-  "name": "Approve",
-  "workflow_action_name": "Approve"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
   "modified": "2026-07-10 11:56:18.970463",
   "name": "Cancel",
   "workflow_action_name": "Cancel"
@@ -40,5 +26,19 @@
   "modified": "2026-07-10 11:55:59.771813",
   "name": "Send For Approval",
   "workflow_action_name": "Send For Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-11 18:19:47.798765",
+  "name": "Reject",
+  "workflow_action_name": "Reject"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-11 18:19:47.797373",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
  }
 ]

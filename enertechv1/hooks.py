@@ -9,10 +9,7 @@ app_license = "mit"
 
 # Fixtures to export and include with the app
 fixtures = [
-    {
-        "dt": "Role",
-        "filters": [["name", "in", ["Stores Person"]]],
-    },
+    "Custom Field",
     "Property Setter",
     "Client Script",
     "Server Script",
