@@ -26,6 +26,10 @@ INDIA_STATE_GST_CODE = {
 	"lakshadweep": "31-Lakshadweep",
 }
 
+# Mail sent when a Dish is finally approved
+APPROVED_TO = ["store@enertechups.com"]
+APPROVED_CC = ["purchase@enertechups.com", "imran@enertechups.com", "sales@enertechups.com"]
+
 # Frappe appends "-1", "-2" ... to the name of an amended document.
 AMEND_SUFFIX_RE = re.compile(r"-\d+$")
 
@@ -186,10 +190,36 @@ class Dish(Document):
 		elif self.workflow_state == "Pending Authorization":
 			users = frappe.get_all(
 				"Has Role",
-				filters={"role": "Sales Manager", "parenttype": "User"},
+				filters={"role": "Owner", "parenttype": "User"},
 				pluck="parent",
 			)
 			self._notify(users, "Dish {0} needs your approval")
+		elif self.workflow_state == "Approved":
+			self.notify_stores_on_approval()
+
+	def notify_stores_on_approval(self):
+		sales_person = self.get_sales_order_owner()
+		cc = list(APPROVED_CC)
+		if sales_person:
+			email = frappe.db.get_value("User", sales_person, "email")
+			if email:
+				cc.append(email)
+		cc = [c for c in dict.fromkeys(x.lower() for x in cc) if c not in APPROVED_TO]
+		frappe.sendmail(
+			sender=self._get_sender(),
+			recipients=APPROVED_TO,
+			cc=cc,
+			subject=frappe._("Dish {0} approved").format(self.name),
+			message=(
+				f"Dish {frappe.utils.get_link_to_form('Dish', self.name)} has been approved.<br>"
+				f"Customer: {self.customer_name or ''}<br>"
+				f"Sales Order: {self.sales_order or ''}<br>"
+				f"Made by: {self.made_by or ''}<br>Verified by: {self.verified_by or ''}<br>"
+				f"Authorized by: {self.authorized_by or ''}"
+			),
+			reference_doctype="Dish",
+			reference_name=self.name,
+		)
 
 	def _get_sender(self):
 		"""The acting user's own outgoing mailbox if they have one; otherwise None,

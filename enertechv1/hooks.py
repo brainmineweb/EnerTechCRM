@@ -22,6 +22,18 @@ fixtures = [
     "Report",
     "Custom DocPerm",
     "Translation",
+    {
+        "dt": "Workflow",
+        "filters": [["document_type", "in", ["Dish", "Leave Application"]]],
+    },
+    {
+        # all custom fields we added are named custom_* (Frappe's own prefix);
+        # this skips GST India / other apps' fields
+        "dt": "Custom Field",
+        "filters": [["fieldname", "like", "custom\\_%"]],
+    },
+    "Workflow State",
+    "Workflow Action Master",
 ]
 # Apps
 # ------------------
