@@ -186,7 +186,7 @@ class Dish(Document):
 		if self.workflow_state == "Pending Verification":
 			owner = self.get_sales_order_owner()
 			if owner:
-				self._notify([owner], "Dish {0} needs your verification")
+				self.notify_sales_person_for_verification(owner)
 		elif self.workflow_state == "Pending Authorization":
 			users = frappe.get_all(
 				"Has Role",
@@ -196,6 +196,33 @@ class Dish(Document):
 			self._notify(users, "Dish {0} needs your approval")
 		elif self.workflow_state == "Approved":
 			self.notify_stores_on_approval()
+
+	def notify_sales_person_for_verification(self, owner):
+		"""Mail the Sales Order's sales person asking them to verify this Dish."""
+		enabled, email, full_name = frappe.db.get_value(
+			"User", owner, ["enabled", "email", "full_name"]
+		) or (0, None, None)
+		if not (enabled and email):
+			return
+		frappe.sendmail(
+			sender=self._get_sender(),
+			recipients=[email],
+			subject=frappe._("Dish {0} needs your verification").format(self.name),
+			message=(
+				f"Dear {frappe.utils.escape_html(full_name or owner)},<br><br>"
+				"The DISH has been generated in ENERTECH ERP for the below-mentioned customer. "
+				"Kindly verify all the details and approve the DISH at the earliest to proceed "
+				"with further processing.<br><br>"
+				f"DISH No.: {frappe.utils.get_link_to_form('Dish', self.name)}<br>"
+				f"Customer Name: {frappe.utils.escape_html(self.customer_name or '')}<br>"
+				f"Made by: {frappe.utils.escape_html(self.made_by or '')}<br><br>"
+				"Kindly verify and approve the DISH in ENERTECH ERP as soon as possible. "
+				"In case of any discrepancy, please inform Mrs. Vaishali immediately "
+				"for necessary corrections."
+			),
+			reference_doctype="Dish",
+			reference_name=self.name,
+		)
 
 	def notify_stores_on_approval(self):
 		sales_person = self.get_sales_order_owner()

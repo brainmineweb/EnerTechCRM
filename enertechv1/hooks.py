@@ -66,7 +66,12 @@ fixtures = [
 
 
 permission_query_conditions = {
-    "Lead": "enertechv1.permissions.lead_query"
+    "Lead": "enertechv1.permissions.lead_query",
+    "Dish": "enertechv1.permissions.dish_query",
+}
+
+has_permission = {
+    "Dish": "enertechv1.permissions.dish_has_permission",
 }
 # Includes in <head>
 # ------------------
