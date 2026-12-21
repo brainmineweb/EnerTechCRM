@@ -20,20 +20,11 @@
  {
   "docstatus": 0,
   "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2026-09-25 12:32:59.732463",
-  "name": "Pending Verification",
+  "icon": "question-sign",
+  "modified": "2025-07-11 18:19:47.777635",
+  "name": "Pending",
   "style": "",
-  "workflow_state_name": "Pending Verification"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2026-09-25 12:33:16.327990",
-  "name": "Pending Authorization",
-  "style": "",
-  "workflow_state_name": "Pending Authorization"
+  "workflow_state_name": "Pending"
  },
  {
   "docstatus": 0,
@@ -47,20 +38,47 @@
  {
   "docstatus": 0,
   "doctype": "Workflow State",
-  "icon": "question-sign",
-  "modified": "2025-07-11 18:19:47.777635",
-  "name": "Pending",
+  "icon": "",
+  "modified": "2026-10-19 12:06:59.793277",
+  "name": "Pending Leave Approver",
   "style": "",
-  "workflow_state_name": "Pending"
+  "workflow_state_name": "Pending Leave Approver"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "remove",
+  "modified": "2025-07-11 18:19:47.780116",
+  "name": "Rejected",
+  "style": "Danger",
+  "workflow_state_name": "Rejected"
  },
  {
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-10-30 11:25:08.893285",
-  "name": "Pending Expense Approver",
+  "modified": "2026-09-25 12:33:16.327990",
+  "name": "Pending Authorization",
   "style": "",
-  "workflow_state_name": "Pending Expense Approver"
+  "workflow_state_name": "Pending Authorization"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "ok-sign",
+  "modified": "2025-07-11 18:19:47.778951",
+  "name": "Approved",
+  "style": "Success",
+  "workflow_state_name": "Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-09-25 12:32:59.732463",
+  "name": "Pending Verification",
+  "style": "",
+  "workflow_state_name": "Pending Verification"
  },
  {
   "docstatus": 0,
@@ -75,15 +93,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-10-19 12:06:59.793277",
-  "name": "Pending Leave Approver",
-  "style": "",
-  "workflow_state_name": "Pending Leave Approver"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-10-19 12:08:55.166550",
   "name": "Pending HR Approval",
   "style": "",
@@ -92,19 +101,10 @@
  {
   "docstatus": 0,
   "doctype": "Workflow State",
-  "icon": "remove",
-  "modified": "2025-07-11 18:19:47.780116",
-  "name": "Rejected",
-  "style": "Danger",
-  "workflow_state_name": "Rejected"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "ok-sign",
-  "modified": "2025-07-11 18:19:47.778951",
-  "name": "Approved",
-  "style": "Success",
-  "workflow_state_name": "Approved"
+  "icon": "",
+  "modified": "2026-10-30 11:25:08.893285",
+  "name": "Pending Expense Approver",
+  "style": "",
+  "workflow_state_name": "Pending Expense Approver"
  }
 ]
