@@ -644,7 +644,7 @@ def make_sales_order(source_name, target_doc=None):
 
 	if not is_out_state and not is_in_state:
 		frappe.throw(
-			f"Invalid Tax Category '{source.tax_category}' in Dish {source.name}. "
+			f"Invalid Tax Category '{source.tax_category}' in Dish {source.name}."
 			"Expected In-State or Out-State."
 		)
 
