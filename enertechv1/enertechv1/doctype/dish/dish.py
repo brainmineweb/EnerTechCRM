@@ -27,8 +27,12 @@ INDIA_STATE_GST_CODE = {
 }
 
 # Mail sent when a Dish is finally approved
-APPROVED_TO = ["store@enertechups.com"]
-APPROVED_CC = ["purchase@enertechups.com", "imran@enertechups.com", "sales@enertechups.com"]
+APPROVED_TO = ["stores@enertechups.com"]
+APPROVED_CC = [
+	"purchase@enertechups.com", "imran@enertechups.com", "accounts@enertechups.com",
+	"frontdesk@enertechups.com", "production@enertechups.com",
+]
+APPROVED_BCC = ["sales@enertechups.com"]
 
 # Frappe appends "-1", "-2" ... to the name of an amended document.
 AMEND_SUFFIX_RE = re.compile(r"-\d+$")
@@ -278,10 +282,11 @@ class Dish(Document):
 
 		authorized_by = full_name(self.authorized_by)
 		delivery = frappe.utils.formatdate(self.expected_delivery) if self.expected_delivery else "-"
+		# no sender: goes out from the default outgoing Email Account
 		frappe.sendmail(
-			sender=self._get_sender(),
 			recipients=APPROVED_TO,
 			cc=cc,
+			bcc=APPROVED_BCC,
 			subject=frappe._("Dish {0} approved").format(self.name),
 			message=(
 				"Dear Store Team,<br><br>"
