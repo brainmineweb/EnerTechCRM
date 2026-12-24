@@ -193,7 +193,7 @@ class Dish(Document):
 				filters={"role": "Owner", "parenttype": "User"},
 				pluck="parent",
 			)
-			self._notify(users, "Dish {0} needs your approval")
+			self.notify_owners_for_authorization(users)
 		elif self.workflow_state == "Approved":
 			self.notify_stores_on_approval()
 
@@ -224,6 +224,42 @@ class Dish(Document):
 			reference_name=self.name,
 		)
 
+	def notify_owners_for_authorization(self, users):
+		"""Mail the Owners asking for final authorization of a verified Dish."""
+		emails = []
+		for user in set(users):
+			enabled, email = frappe.db.get_value("User", user, ["enabled", "email"]) or (0, None)
+			if enabled and email:
+				emails.append(email)
+		if not emails:
+			return
+		esc = frappe.utils.escape_html
+		verified_by = esc(frappe.utils.get_fullname(self.verified_by)) if self.verified_by else ""
+		made_by = esc(frappe.utils.get_fullname(self.made_by)) if self.made_by else ""
+		frappe.sendmail(
+			sender=self._get_sender(),
+			recipients=emails,
+			subject=frappe._("Dish {0} needs your approval").format(self.name),
+			message=(
+				"Dear Sir,<br><br>"
+				f"The following DISH has been successfully verified by {verified_by} "
+				"and is pending final authorization.<br><br>"
+				"Kindly review and approve the DISH at the earliest to proceed with further "
+				"processing.<br><br>"
+				"DISH Details:<br>"
+				f"1. DISH No.: {frappe.utils.get_link_to_form('Dish', self.name)}<br>"
+				f"2. Customer Name: {esc(self.customer_name or '')}<br>"
+				f"3. Sales Order No.: {esc(self.sales_order or '')}<br>"
+				f"4. Created By: {made_by}<br>"
+				f"5. Verified By: {verified_by}<br>"
+				"6. Current Status: Pending Final Approval<br><br>"
+				"Your prompt approval is requested to avoid any delay in further processing."
+				"<br><br>Best Regards,<br>ERP Team"
+			),
+			reference_doctype="Dish",
+			reference_name=self.name,
+		)
+
 	def notify_stores_on_approval(self):
 		sales_person = self.get_sales_order_owner()
 		cc = list(APPROVED_CC)
@@ -232,17 +268,43 @@ class Dish(Document):
 			if email:
 				cc.append(email)
 		cc = [c for c in dict.fromkeys(x.lower() for x in cc) if c not in APPROVED_TO]
+		esc = frappe.utils.escape_html
+
+		def full_name(user):
+			return esc(frappe.utils.get_fullname(user)) if user else ""
+
+		def text(value):
+			return esc((value or "").strip()).replace("\n", "<br>") or "-"
+
+		authorized_by = full_name(self.authorized_by)
+		delivery = frappe.utils.formatdate(self.expected_delivery) if self.expected_delivery else "-"
 		frappe.sendmail(
 			sender=self._get_sender(),
 			recipients=APPROVED_TO,
 			cc=cc,
 			subject=frappe._("Dish {0} approved").format(self.name),
 			message=(
-				f"Dish {frappe.utils.get_link_to_form('Dish', self.name)} has been approved.<br>"
-				f"Customer: {self.customer_name or ''}<br>"
-				f"Sales Order: {self.sales_order or ''}<br>"
-				f"Made by: {self.made_by or ''}<br>Verified by: {self.verified_by or ''}<br>"
-				f"Authorized by: {self.authorized_by or ''}"
+				"Dear Store Team,<br><br>"
+				f"The following DISH has been successfully authorized by {authorized_by} "
+				"and is now ready for the manufacturing process.<br><br>"
+				"Kindly initiate the manufacturing process and ensure completion as per the "
+				"committed delivery schedule.<br><br>"
+				"DISH Details:<br>"
+				f"1. DISH No.: {frappe.utils.get_link_to_form('Dish', self.name)}<br>"
+				f"2. Customer Name: {esc(self.customer_name or '')}<br>"
+				f"3. Created By: {full_name(self.made_by)}<br>"
+				f"4. Verified By: {full_name(self.verified_by)}<br>"
+				f"5. Authorized By: {authorized_by}<br>"
+				"<hr>"
+				"6. Current Status: Authorized – Ready for Manufacturing<br>"
+				f"7. Expected Delivery Date: {delivery}<br>"
+				f"8. Important Instructions: {text(self.special_instruction)}<br>"
+				f"9. Pre-Dispatch Inspection (PDI): {'Yes' if self.inspection else 'No'}<br>"
+				f"10. Special Notes / Customer Requirements: {text(self.special_note)}<br><br>"
+				"Kindly ensure that all technical specifications and special customer "
+				"requirements mentioned in the DISH are strictly followed during the "
+				"manufacturing process.<br><br>"
+				"Best Regards,<br>ERP Team<br>EnerTech UPS Pvt. Ltd."
 			),
 			reference_doctype="Dish",
 			reference_name=self.name,
@@ -257,26 +319,6 @@ class Dish(Document):
 		):
 			return user_email
 		return None
-
-	def _notify(self, users, subject):
-		emails = []
-		for u in set(users):
-			enabled, email = frappe.db.get_value("User", u, ["enabled", "email"]) or (0, None)
-			if enabled and email:
-				emails.append(email)
-		if not emails:
-			return
-		frappe.sendmail(
-			sender=self._get_sender(),
-			recipients=emails,
-			subject=frappe._(subject).format(self.name),
-			message=(
-				f"{frappe.utils.get_link_to_form('Dish', self.name)}<br>"
-				f"Customer: {self.customer_name or ''}<br>Made by: {self.made_by or ''}"
-			),
-			reference_doctype="Dish",
-			reference_name=self.name,
-		)
 
 	def before_insert(self):
 		self.made_by = frappe.session.user
