@@ -33,6 +33,7 @@ APPROVED_CC = [
 	"frontdesk@enertechups.com", "production@enertechups.com",
 ]
 APPROVED_BCC = ["sales@enertechups.com"]
+APPROVED_PRINT_FORMAT = "Dish Print"
 
 # Frappe appends "-1", "-2" ... to the name of an amended document.
 AMEND_SUFFIX_RE = re.compile(r"-\d+$")
@@ -287,6 +288,16 @@ class Dish(Document):
 			recipients=APPROVED_TO,
 			cc=cc,
 			bcc=APPROVED_BCC,
+			# Frappe otherwise puts each reader's own address in "To",
+			# which hides the stores address from everyone in CC
+			expose_recipients="header",
+			# PDF is rendered by the email worker, after the approval is committed
+			attachments=[{
+				"print_format_attachment": 1,
+				"doctype": "Dish",
+				"name": self.name,
+				"print_format": APPROVED_PRINT_FORMAT,
+			}],
 			subject=frappe._("Dish {0} approved").format(self.name),
 			message=(
 				"Dear Store Team,<br><br>"
