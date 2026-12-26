@@ -4,8 +4,8 @@ import frappe
 def lead_query(user=None):
     user = user or frappe.session.user
 
-    # System Manager sees everything
-    if "System Manager" in frappe.get_roles(user):
+    # System Manager and Sales Manager see every Lead
+    if {"System Manager", "Sales Manager"} & set(frappe.get_roles(user)):
         return ""
 
     user = frappe.db.escape(user)
@@ -13,6 +13,18 @@ def lead_query(user=None):
     return f"""
         (
             `tabLead`.`lead_owner` = {user}
+
+            OR
+
+            EXISTS (
+                SELECT 1
+                FROM `tabToDo` lead_todo
+                WHERE
+                    lead_todo.reference_type = 'Lead'
+                    AND lead_todo.reference_name = `tabLead`.name
+                    AND lead_todo.allocated_to = {user}
+                    AND lead_todo.status != 'Cancelled'
+            )
 
             OR
 
