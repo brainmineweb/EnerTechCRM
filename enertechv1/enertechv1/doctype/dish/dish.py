@@ -30,7 +30,7 @@ INDIA_STATE_GST_CODE = {
 APPROVED_TO = ["stores@enertechups.com"]
 APPROVED_CC = [
 	"purchase@enertechups.com", "imran@enertechups.com", "accounts@enertechups.com",
-	"frontdesk@enertechups.com", "production@enertechups.com",
+	"frontdesk@enertechups.com", "production@enertechups.com", "sales@enertechups.com"
 ]
 APPROVED_BCC = ["sales@enertechups.com"]
 APPROVED_PRINT_FORMAT = "Dish Print"
@@ -287,7 +287,6 @@ class Dish(Document):
 		frappe.sendmail(
 			recipients=APPROVED_TO,
 			cc=cc,
-			bcc=APPROVED_BCC,
 			# Frappe otherwise puts each reader's own address in "To",
 			# which hides the stores address from everyone in CC
 			expose_recipients="header",
